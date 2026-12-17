@@ -605,7 +605,7 @@ body[data-theme="2"] .tab[aria-selected="true"]{color:#1c1405}
 
   <article class="step" id="d2s1">
     <div class="step-head"><h2>포트폴리오 웹 기획</h2><label class="done"><input type="checkbox" data-done> 완료</label></div>
-    <div class="goal"><b>목표</b> 나의 포트폴리오에 무엇을 담을지 정하고, 필요한 내용을 정리합니다. (어제 만든 공익영상도 연결!)</div>
+    <div class="goal"><b>목표</b> 나의 포트폴리오에 무엇을 담을지 정하고, 필요한 내용을 정리합니다. </div>
     <h3>포트폴리오란?</h3>
     <p>나를 보여 주는 <b>온라인 전시관</b>이에요. 내가 자주 쓰는 사이트, 만든 작품, 꿈을 한곳에 모아 둡니다.</p>
     <h3>우리가 만들 5가지 구성</h3>
@@ -614,7 +614,7 @@ body[data-theme="2"] .tab[aria-selected="true"]{color:#1c1405}
       <div class="card"><div class="ic">🗂️</div><h4>2. 프로젝트 모음</h4>[프로젝트 추가] 버튼으로 나중에 채워요</div>
       <div class="card"><div class="ic">🔗</div><h4>3. 자주 가는 사이트</h4>내가 자주 들어가는 곳</div>
       <div class="card"><div class="ic">📚</div><h4>4. 교육 사이트</h4>선생님이 골라 둔 공부·진로 사이트</div>
-      <div class="card"><div class="ic">🎬</div><h4>5. AI 영상 (선택)</h4>어제 만든 공익영상, 넣고 싶을 때만</div>
+      <div class="card"><div class="ic">🛒</div><h4>5. 창작 마켓·연재 사이트</h4>내 작품을 올려 팔거나 연재해 볼 수 있는 곳</div>
     </div>
     <div class="warnbox"><b>개인정보 주의</b> 전화번호, 집 주소, 주민번호, 얼굴이 크게 나온 사진은 포트폴리오에 넣지 않아요. 이름은 별명도 괜찮아요.</div>
 
@@ -649,11 +649,15 @@ body[data-theme="2"] .tab[aria-selected="true"]{color:#1c1405}
     <h3>⑤ 교육 사이트 — 선생님이 정해 둔 목록 (빼고 싶은 건 체크 해제)</h3>
     <div class="sites" id="eduSites"></div>
 
-    <h3>⑥ AI 영상 (선택 — 넣고 싶을 때만)</h3>
-    <div class="row3">
-      <div><label class="f" for="pf_vt">영상 제목</label><input type="text" id="pf_vt" placeholder="예: 멈추고 확인하세요"></div>
-      <div><label class="f" for="pf_vl">영상 링크 또는 파일 이름</label><input type="text" id="pf_vl" placeholder="링크 또는 video.mp4"></div>
-      <div><label class="f" for="pf_vd">한 줄 설명</label><input type="text" id="pf_vd" placeholder="무엇을 말하는 영상인지"></div>
+    <h3>⑥ 창작 마켓·연재 사이트 — 내 작품을 올려 볼 수 있는 곳 (빼고 싶은 건 체크 해제)</h3>
+    <div class="sites" id="makerSites"></div>
+    <div class="warnbox"><b>올리기 전에 꼭 알아 둘 것</b>
+      <ul>
+        <li><b>만 19세 미만은 부모님(법정대리인) 동의가 필요한 곳이 많아요.</b> 정산·계약 때 동의서나 서류를 요구하니 부모님과 먼저 상의하세요.</li>
+        <li><b>내가 만든 것만 올릴 수 있어요.</b> 연예인·웹툰·게임 캐릭터를 쓴 2차 창작이나 남의 그림·글을 닮게 만든 것은 올리지 마세요. 저작권 문제가 생길 수 있어요.</li>
+        <li><b>AI로 만든 작품을 받아 주는지는 사이트마다 달라요.</b> 올리기 전에 해당 사이트 규정을 꼭 읽어 보세요.</li>
+        <li>가입 조건과 수수료는 바뀔 수 있어요. 각 사이트의 최신 안내를 확인하세요.</li>
+      </ul>
     </div>
 
     <div class="out"><b>산출물</b> 포트폴리오에 들어갈 내용 정리 (위 입력칸)</div>
@@ -856,6 +860,20 @@ const CONFIG = {
   },
   // 이미지 예시: 선생님이 AI로 만든 이미지 주소와 설명을 넣으면 갤러리가 나타납니다. 예) {src:'images/ex1.png', cap:'프롬프트: ...'}
   exampleImages: [],
+  // 2일차 '창작 마켓·연재 사이트' 목록 — 수업 전에 선생님이 링크와 가입 조건을 확인하세요 (지우거나 추가 가능)
+  makerSites: [
+    {name:'네이버 OGQ 마켓', url:'https://creators.ogq.me', desc:'스티커·이미지·음원·컬러링시트 판매 · 수익 70%, 정산은 3만 원부터', tag:'이미지·음원'},
+    {name:'카카오 이모티콘 스튜디오', url:'https://emoticonstudio.kakao.com', desc:'이모티콘 제안 · 심사 통과 후 작가 계약(미성년자는 법정대리인 정보 필요)', tag:'이모티콘'},
+    {name:'마플샵', url:'https://marppleshop.com', desc:'내 디자인으로 굿즈 판매 · 만 14세 이상, 19세 미만은 출금 때 법정대리인 동의서', tag:'굿즈'},
+    {name:'크몽', url:'https://kmong.com', desc:'영상·디자인·전자책 등 의뢰/상품 판매 · 만 14세 이상 가입, 19세 미만 전문가 전환은 법정대리인 동의', tag:'의뢰·전자책'},
+    {name:'네이버 스마트스토어', url:'https://sell.smartstore.naver.com', desc:'쇼핑몰 판매 · 사업자등록·통신판매업 신고 필요, 19세 미만은 법정대리인 동의서 등 서류', tag:'쇼핑몰'},
+    {name:'앱인토스', url:'https://developers-apps-in-toss.toss.im', desc:'토스 앱 안에 미니앱 올리기 · 미성년자는 관리자 초대와 확약서 동의 필요', tag:'미니앱'},
+    {name:'네이버 시리즈 챌린지리그', url:'https://novel.naver.com/challenge', desc:'누구나 웹소설 연재 · 승격하면 베스트리그에서 유료 연재 가능', tag:'웹소설'},
+    {name:'카카오페이지 스테이지', url:'https://page.kakao.com', desc:'웹소설 무료 자유 연재 · 신진 작가 지원 프로그램(운영 방식은 확인)', tag:'웹소설'},
+    {name:'문피아', url:'https://www.munpia.com', desc:'웹소설 연재 · 네이버웹툰과 함께하는 웹소설 공모전', tag:'웹소설'},
+    {name:'조아라', url:'https://www.joara.com', desc:'웹소설 자유 연재 · 독자 반응으로 연재 기회 얻기', tag:'웹소설'},
+    {name:'부크크', url:'https://www.bookk.co.kr', desc:'내 책을 주문형 종이책·전자책으로 출판 (미성년자 가입 조건은 약관 확인)', tag:'책 출판'}
+  ],
   // 2일차 '교육 사이트' 목록 — 수업 전에 선생님이 직접 고르고 링크를 확인하세요 (지우거나 추가 가능)
   eduSites: [
     {name:'커리어넷', url:'https://www.career.go.kr', desc:'진로·적성 검사, 직업·학과 정보', tag:'진로'},
@@ -1148,6 +1166,7 @@ $('#certPrint').addEventListener('click',()=>window.print());
 /* ---------- 2일차: 입력 행 생성 ---------- */
 $('#favRows').innerHTML=[1,2,3,4,5].map(i=>'<div class="row2" style="margin-bottom:6px"><input type="text" id="fav'+i+'_n" placeholder="사이트 이름 '+i+' (예: 유튜브)"><input type="text" id="fav'+i+'_u" placeholder="주소 (https://...)"></div>').join('');
 $('#eduSites').innerHTML=CONFIG.eduSites.map((s,i)=>'<label class="site"><input type="checkbox" id="edu'+i+'" checked><span><b>'+esc(s.name)+'</b><span class="tg">'+esc(s.tag)+'</span><small>'+esc(s.desc)+' · <a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener">열어 보기 ↗</a></small></span></label>').join('');
+$('#makerSites').innerHTML=CONFIG.makerSites.map((s,i)=>'<label class="site"><input type="checkbox" id="mk'+i+'" checked><span><b>'+esc(s.name)+'</b><span class="tg">'+esc(s.tag)+'</span><small>'+esc(s.desc)+' · <a href="'+esc(safeUrl(s.url))+'" target="_blank" rel="noopener">열어 보기 ↗</a></small></span></label>').join('');
 const HOBBIES=['음악','스포츠','게임','웹툰·애니','영화·드라마','요리·음식','패션·뷰티','여행','동물','그림·디자인','독서·글쓰기','과학·우주','역사','공부법'];
 $('#hobbyChips').innerHTML=HOBBIES.map((h,i)=>'<label><input type="checkbox" id="hb'+i+'" value="'+h+'">'+h+'</label>').join('');
 function hobbies(){const a=HOBBIES.filter((h,i)=>document.getElementById('hb'+i).checked);const x=val('ma_hobby_extra');if(x)a.push(x);return a}
@@ -1159,6 +1178,7 @@ $('#pfBuild').addEventListener('click',()=>{
   if(miss.length){msg.textContent='먼저 채워 주세요: '+miss.join(', ');return}
   const fav=[1,2,3,4,5].map(i=>({n:val('fav'+i+'_n'),u:val('fav'+i+'_u')})).filter(x=>x.n);
   const edu=CONFIG.eduSites.filter((x,i)=>document.getElementById('edu'+i).checked);
+  const mk=CONFIG.makerSites.filter((x,i)=>document.getElementById('mk'+i).checked);
   const L=[];
   L.push('너는 웹 개발을 도와주는 선생님이야. 아래 정보로 "나의 포트폴리오" 웹페이지를 만들어 줘.');
   L.push('');L.push('[꼭 지킬 조건]');
@@ -1174,7 +1194,7 @@ $('#pfBuild').addEventListener('click',()=>{
   L.push('- 이름, 한 줄 소개, 사진은 "수정" 버튼으로 바꿀 수 있게 해 줘. 사진은 내 컴퓨터(휴대폰)에서 고른 이미지로 바꾸고, 정사각형으로 잘라서 보여 주고, "기본 사진으로" 버튼도 넣어 줘');
   L.push('- AI로 만들면서 생긴 모든 사이트(링크)와 기능(카드·목록·버튼 등)도 전부 수정·추가·삭제할 수 있게 해 줘');
   L.push('   · 나의 진로(꿈): 꿈·이유·다짐·지금 할 일을 수정하는 버튼, 추천 직업 카드는 카드마다 [수정] [삭제] 버튼과 새 카드를 만드는 [＋ 추가] 버튼');
-  L.push('   · 자주 가는 사이트와 교육 사이트: 이름과 주소를 넣어 추가하고, 기존 항목도 수정·삭제할 수 있게 (주소는 https://로 시작해야 저장)');
+  L.push('   · 자주 가는 사이트, 교육 사이트, 창작 마켓·연재 사이트: 이름과 주소를 넣어 추가하고, 기존 항목도 수정·삭제할 수 있게 (주소는 https://로 시작해야 저장)');
   L.push('   · 프로젝트 모음: 카드 추가·수정·삭제');
   L.push('- 수정한 내용은 브라우저(localStorage)에 저장해서 새로고침해도 남게 하고, 저장이 막힌 환경에서도 오류 없이 동작하게 try/catch로 감싸 줘');
   L.push('- 처음 화면은 아래에 적어 준 내용 그대로 보여 주고, 내가 수정한 내용이 있으면 그것을 먼저 보여 줘. [처음 상태로 되돌리기] 버튼도 하나 넣어 줘');
@@ -1206,8 +1226,9 @@ $('#pfBuild').addEventListener('click',()=>{
   if(fav.length)fav.forEach(f=>L.push('   - '+f.n+' | '+(safeUrl(f.u)||'(링크 없음)')));else L.push('   - (없음: 이 구역은 만들지 마)');
   L.push('4. 교육 사이트: 아래를 분류(태그)별로 카드 형태로 보여 줘');
   if(edu.length)edu.forEach(x=>L.push('   - '+x.name+' | '+x.url+' | '+x.desc+' | '+x.tag));else L.push('   - (없음: 이 구역은 만들지 마)');
-  L.push('5. AI 영상(선택): 제목 "'+(val('pf_vt')||'(없음)')+'", 링크/파일 "'+(val('pf_vl')||'(없음)')+'", 설명 "'+(val('pf_vd')||'(없음)')+'"');
-  L.push('   - 링크가 유튜브 같은 주소면 영상 보기 버튼을, 파일 이름이면 <video controls src="파일이름"> 으로 보여 줘. 영상 정보가 모두 없으면 이 구역은 만들지 마');
+  L.push('5. 창작 마켓·연재 사이트: 내 작품을 올려 팔거나 연재할 수 있는 곳이야. 아래를 분류(태그)별로 카드 형태로 보여 주고, 각 카드에 설명과 "바로가기" 버튼을 넣어 줘');
+  if(mk.length)mk.forEach(x=>L.push('   - '+x.name+' | '+x.url+' | '+x.desc+' | '+x.tag));else L.push('   - (없음: 이 구역은 만들지 마)');
+  if(mk.length)L.push('   - 이 구역 맨 아래에 "만 19세 미만은 부모님(법정대리인) 동의가 필요한 곳이 많아요. 내가 만든 작품만 올리고, 가입 조건은 각 사이트에서 확인하세요" 문구를 넣어 줘');
   L.push('');L.push('[마지막에]');
   L.push('코드 전체를 한 번에 보여 주고, 파일로 저장해서 여는 방법을 3줄로 알려 줘.');
   showOut('pfOut',L.join('\n'));
